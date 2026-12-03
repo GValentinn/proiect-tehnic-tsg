@@ -1,0 +1,271 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #222;
+  margin: 0;
+  padding: 24px;
+}
+
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 24px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+}
+
+.nav {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.nav-btn {
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+.nav-btn:hover {
+  background-color: #d1d5db;
+}
+
+.nav-btn.active {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.field input,
+.field textarea {
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+button {
+  padding: 10px 16px;
+  font-size: 15px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+button:disabled {
+  background-color: #93c5fd;
+  cursor: not-allowed;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #64748b;
+  margin: 4px 0;
+}
+
+.toggle-active {
+  color: #111827;
+  font-weight: bold;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #cbd5e1;
+  border-radius: 24px;
+  transition: 0.2s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background-color: #2563eb;
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(22px);
+}
+
+.canvas-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.signature-canvas {
+  width: 100%;
+  max-width: 500px;
+  height: 180px;
+  border: 1px dashed #94a3b8;
+  border-radius: 6px;
+  background-color: #ffffff;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.clear-btn {
+  background-color: #64748b;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.clear-btn:hover {
+  background-color: #475569;
+}
+
+.error {
+  margin-top: 16px;
+  padding: 12px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+
+.pdf-box {
+  margin-top: 24px;
+  padding: 16px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.pdf-frame {
+  width: 100%;
+  height: 450px;
+  margin-top: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+}
+
+.download-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 14px;
+  background-color: #334155;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.download-link:hover {
+  background-color: #1e293b;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.admin-table th,
+.admin-table td {
+  border: 1px solid #e2e8f0;
+  padding: 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.admin-table th {
+  background-color: #f1f5f9;
+}
+
+.small-text {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.signature-thumb {
+  max-width: 120px;
+  max-height: 50px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding: 2px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  padding: 6px 10px;
+  border-radius: 4px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.view-btn {
+  background-color: #2563eb;
+}
+
+.download-btn {
+  background-color: #334155;
+}
