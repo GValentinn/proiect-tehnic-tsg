@@ -9,6 +9,7 @@ import {
   StreamableFile,
   UploadedFile,
   UseInterceptors,
+  Delete,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -180,6 +181,39 @@ export class DocumentsController {
       disposition: `${dispositionType}; filename="document-${doc.id}.pdf"`,
     });
   }
+
+  @Delete(':id')
+async deleteDocument(@Param('id') id: string) {
+  const documentId = Number(id);
+
+  if (!Number.isInteger(documentId) || documentId <= 0) {
+    throw new BadRequestException('ID invalid.');
+  }
+
+  const doc = await this.docRepo.findOneBy({ id: documentId });
+
+  if (!doc) {
+    throw new NotFoundException('Documentul nu a fost gasit.');
+  }
+
+  await this.docRepo.remove(doc);
+
+  for (const filePath of [doc.pdfPath, doc.signaturePath]) {
+    if (!filePath) continue;
+
+    try {
+      await fs.promises.unlink(filePath);
+    } catch (error) {
+      // Fișierul poate lipsi deja; înregistrarea din baza de date a fost ștearsă.
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+        console.error('Nu s-a putut sterge fisierul:', filePath, error);
+      }
+    }
+  }
+
+  return { message: 'Documentul a fost sters.' };
+}
+
 
   @Get(':id/signature')
   async getSignature(@Param('id') id: string): Promise<StreamableFile> {

@@ -25,6 +25,26 @@ function AdminPage() {
     }
   }
 
+
+  async function deleteDocument(doc) {
+  if (!window.confirm(`Sigur vrei sa stergi documentul #${doc.id}?`)) return;
+
+  try {
+    const response = await fetch(`http://localhost:3000/documents/${doc.id}`, {
+      method: 'DELETE',
+    });
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || 'Eroare la stergerea documentului.');
+    }
+
+    setDocuments((current) => current.filter((item) => item.id !== doc.id));
+  } catch (err) {
+    setError(err.message || 'Nu s-a putut sterge documentul.');
+  }
+}
+
   useEffect(() => {
     loadSignedDocuments();
   }, []);
@@ -90,6 +110,13 @@ function AdminPage() {
                       >
                         Descarca
                       </a>
+                      <button
+                        type="button"
+                        className="action-btn"
+                        onClick={() => deleteDocument(doc)}
+                      >
+                        Sterge
+                      </button>
                     </div>
                   </td>
                 </tr>
